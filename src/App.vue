@@ -168,96 +168,131 @@ export default class App extends Vue {
 </script>
 
 <style>
+:root {
+  --ink: #1e293b;
+  --muted: #64748b;
+  --faint: #94a3b8;
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --primary-soft: #eef2ff;
+  --gold: #f5b301;
+  --success: #059669;
+  --danger: #dc2626;
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-family: Avenir, "Avenir Next", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #2c3e50;
-  font-size: 2rem;
-  /* padding: 2rem; */
+  color: var(--ink);
+  font-size: 1rem;
 }
 
 img {
   max-height: 3.5rem;
 }
-/* 
-.region {
-  margin: 3rem 0;
-}
 
-.countries-container {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  max-height: 50vh;
-  margin: 2rem 0;
-} */
-
+/* ---------- Buttons ---------- */
 button {
-  font-size: 0.8rem;
-  padding: 0.4rem;
-  /* margin: 0.5rem 0; */
-  border-radius: 0.2rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
   appearance: none;
-  background: rgb(16, 185, 129);
+  border: 1px solid transparent;
+  background: var(--primary);
   color: white;
   cursor: pointer;
-  border: none;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.05s;
+  white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 button:disabled {
-  opacity: 0.25;
+  background: var(--line);
+  color: var(--faint);
   cursor: not-allowed;
 }
 
-button:hover {
-  opacity: 0.9;
+button.btn-secondary {
+  background: var(--card);
+  color: var(--primary);
+  border-color: #c7d2fe;
 }
 
+button.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-soft);
+  box-shadow: none;
+}
+
+button.btn-secondary:disabled {
+  background: var(--card);
+  border-color: var(--line);
+}
+
+/* ---------- Modals ---------- */
 .modal {
-  width: 100%;
-  height: 100%;
   position: fixed;
-  top: 0%;
-  left: 0%;
-  opacity: 50%;
-  background: gray;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   z-index: 40;
 }
 
 .modal-inner {
-  /* width: 100%;
-  height: 100%; */
   position: fixed;
-  top: 5vh;
-  left: 5vw;
-  height: 90vh;
-  width: 90vw;
-  border-radius: 2%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: min(1080px, 92vw);
+  max-height: 92vh;
+  overflow-y: auto;
   display: flex;
-  justify-content: center;
   flex-direction: column;
   align-items: center;
-  opacity: 100%;
-  background: white;
-  padding: 2rem;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 2.5rem 3rem;
+  box-shadow: var(--shadow-lg);
   z-index: 50;
+  animation: modal-in 0.18s ease-out;
 }
 
-.welcome {
-  font-style: italic;
-  display: flex;
-  flex-direction: column;
-  font-size: 1rem;
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
 }
 
-.welcome li {
-  margin: 1rem 0;
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
 }
-
-/* path {
-  stroke: white;
-  stroke-width: 0.5px;
-  fill: black;
-} */
 </style>
